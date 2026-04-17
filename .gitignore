@@ -1,0 +1,35 @@
+# Ignore ALL build/output folders anywhere
+/build/
+/out/
+/out/build/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Qt auto files
+*.autogen/
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+
+# Visual Studio
+*.vcxproj*
+*.sln
+*.user
+*.pdb
+*.ilk
+
+# Binaries
+*.exe
+*.dll
+
+# Logs
+*.log
+
+# Visual Studio cache
+.vs/
+ipch/
+*.VC.db
+*.VC.opendb
