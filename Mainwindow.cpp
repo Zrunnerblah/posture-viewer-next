@@ -91,16 +91,6 @@ MainWindow::MainWindow(QWidget* parent)
     connect(postTimelineSlider, &QSlider::valueChanged,
         this, &MainWindow::onPostTimelineChanged);
 
-    gridBrightnessSlider = new QSlider(Qt::Horizontal);
-
-    gridBrightnessSlider->setRange(0, 255);
-    gridBrightnessSlider->setValue(120); // nice default
-
-    qDebug() << "Slider pointer:" << gridBrightnessSlider;
-
-    connect(gridBrightnessSlider, &QSlider::valueChanged,
-        this, &MainWindow::onGridBrightnessChanged);
-
     // ===== 3x2 GRID =====
 
     QGridLayout* gridLayout = new QGridLayout;
@@ -124,11 +114,9 @@ MainWindow::MainWindow(QWidget* parent)
 
     for (auto slot : imageSlots)
     {
-        connect(slot, &ImageSlot::clicked,
-            this, &MainWindow::onImageSlotClicked);
+        connect(slot, &ImageSlot::captureRequested,
+            this, &MainWindow::onCaptureRequested);
     }
-
-    onGridBrightnessChanged(gridBrightnessSlider->value());
 
     int initialBrightness = 120;
 
@@ -151,6 +139,13 @@ MainWindow::MainWindow(QWidget* parent)
     gridBrightnessSlider = new QSlider(Qt::Vertical);
     gridBrightnessSlider->setRange(0, 255);
     gridBrightnessSlider->setValue(128);
+
+    connect(gridBrightnessSlider,
+        QOverload<int>::of(&QSlider::valueChanged),
+        this,
+        &MainWindow::onGridBrightnessChanged);
+
+    onGridBrightnessChanged(gridBrightnessSlider->value());
 
     gridToggle = new QCheckBox("Show Grid");
     gridToggle->setChecked(true);
@@ -182,11 +177,6 @@ MainWindow::MainWindow(QWidget* parent)
 
     connect(gridToggle, &QCheckBox::toggled,
         this, &MainWindow::applyGridVisibility);
-
-    connect(gridBrightnessSlider,
-        QOverload<int>::of(&QSlider::valueChanged),
-        this,
-        &MainWindow::onGridBrightnessChanged);
 
     QLabel* gridColorLabel = new QLabel("Grid Color");
 
@@ -405,27 +395,11 @@ void MainWindow::onGridColorChanged(int value)
     }
 }
 
-void MainWindow::onImageSlotClicked(ImageSlot* slot)
-{
-    if (!slot) return;
-
-    // TEMP TEST IMAGE (instead of camera)
-    QImage frame("C:/temp/test.jpg");
-
-    if (frame.isNull())
-    {
-        qDebug() << "Failed to load test image";
-        return;
-    }
-
-    slot->setImage(QPixmap::fromImage(frame));
-}
-
 void MainWindow::onCaptureRequested(ImageSlot* slot)
 {
-    if (!cameraActive) return;
+    // if (!cameraActive) return;
 
-    QImage frame = getCurrentCameraFrame(); // You will implement this
+    QImage frame("C:/temp/test.jpg"); // You will implement this
 
     QPixmap pix = QPixmap::fromImage(frame);
 

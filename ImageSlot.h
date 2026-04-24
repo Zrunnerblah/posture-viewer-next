@@ -24,7 +24,7 @@ signals:
     void captureRequested(ImageSlot* slot);
 
 protected:
-    void mouseDoubleClickEvent(QMouseEvent *event) override;
+    void mousePressEvent(QMouseEvent* event) override;
 
 private:
     QLabel* titleLabel;

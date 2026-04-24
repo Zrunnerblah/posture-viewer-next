@@ -55,7 +55,7 @@ void GridImageLabel::paintEvent(QPaintEvent* event)
 
     QPainter painter(this);
 
-    QColor gridColor(m_gridColor, m_gridColor, m_gridColor, gridBrightness);
+    QColor gridColor(m_gridColor, m_gridColor, m_gridColor, m_gridBrightness);
 
     QPen pen(gridColor);
     pen.setWidth(1);
@@ -94,7 +94,7 @@ void GridImageLabel::paintEvent(QPaintEvent* event)
 }
 void GridImageLabel::setGridBrightness(int value)
 {
-    gridBrightness = value;
+    m_gridBrightness = value;
     update(); // repaint
 }
 void GridImageLabel::setGridColor(int value)

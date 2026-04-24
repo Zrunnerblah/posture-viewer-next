@@ -15,7 +15,6 @@ public:
 
     void setGridSpacing(int spacing);
     void setGridVisible(bool visible);
-    void setGridColor(const QColor& color);
     void setGridBrightness(int value);
     void setPixmap(const QPixmap& pixmap);
     void setGridColor(int value);
@@ -27,7 +26,7 @@ protected:
 private:
     int m_gridSpacing;
     bool m_gridVisible;
-    int gridBrightness = 128;
+    int m_gridBrightness = 128;
     int m_gridColor = 0; // 0 = black
 
     QPixmap m_originalPixmap;
